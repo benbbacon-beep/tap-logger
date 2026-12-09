@@ -199,7 +199,7 @@ button { transition: transform .08s, background-color .15s; }
 'use strict';
 // ---------------------------------------------------------------- setup
 const LS_CFG = 'tl_cfg', LS_CACHE = 'tl_cache', LS_Q = 'tl_queue', LS_SHAPE = 'tl_shape', LS_D = 'tl_draft';
-const APP_VERSION = '14';
+const APP_VERSION = '15';
 const ICON = {
 left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
 right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -243,7 +243,6 @@ const ITEMS = [
 { id: 'weight', tab: 'Morning', done: v => !!v.weight },
 { id: 'ketones', tab: 'Morning', done: v => !!v.ketonesAM },
 { id: 'amMood', tab: 'Morning', done: v => moodDone(v, 'am') },
-{ id: 'bowel', tab: 'Day', done: v => !!v.bowel },
 { id: 'supps', tab: 'Day', done: v => ['multivit', 'vitD', 'omega', 'electro', 'electroPill', 'creatine', 'lcarn', 'mag'].some(k => !!v[k]) },
 { id: 'exercise', tab: 'Day', done: v => !!v.exercise },
 { id: 'aftMood', tab: 'Day', done: v => moodDone(v, 'aft') },
@@ -557,7 +556,7 @@ function tabView(t) {
 const v = V();
 if (t === 'Now') return nowView(v);
 if (t === 'Morning') return tabCards(['sleep', 'weight', 'ketones', 'amMood'], v, t);
-if (t === 'Day') return tabCards(['supps', 'exercise', 'aftMood', 'bowel'], v, t);
+if (t === 'Day') return tabCards(['supps', 'exercise', 'aftMood'], v, t);
 if (t === 'Evening') return tabCards(['lastBite', 'eveMood', 'dailyMood'], v, t);
 return moreCard('extraKet', 'Extra ketone readings', 'Time and reading', 'e.g. 17:15 - 1.5', 'append', v) +
 moreCard('glucose', 'Glucose', 'Reading and time (mmol/L)', 'e.g. 5.1 at 17:05', 'append', v) +
@@ -591,7 +590,7 @@ return '';
 // [from, by]: shows on Now from `from`; after `by` it moves to Catch up
 const DUE = {
 sleep: [3, 12], weight: [3, 12], ketones: [3, 12], amMood: [11.5, 14],
-supps: [12, 27], exercise: [9, 27], aftMood: [17.5, 21], bowel: [18, 27],
+supps: [12, 27], exercise: [9, 27], aftMood: [17.5, 21],
 lastBite: [20, 27], eveMood: [21, 27], dailyMood: [21, 27]
 };
 const NAMES = { sleep: 'Sleep', weight: 'Weight', ketones: 'Ketones', amMood: 'AM mood', bowel: 'Bowel', supps: 'Supplements', exercise: 'Exercise', aftMood: 'Afternoon mood', lastBite: 'Last bite', eveMood: 'Evening mood', dailyMood: 'Overall mood' };
