@@ -199,7 +199,7 @@ button { transition: transform .08s, background-color .15s; }
 'use strict';
 // ---------------------------------------------------------------- setup
 const LS_CFG = 'tl_cfg', LS_CACHE = 'tl_cache', LS_Q = 'tl_queue', LS_SHAPE = 'tl_shape', LS_D = 'tl_draft';
-const APP_VERSION = '16';
+const APP_VERSION = '17';
 const ICON = {
 left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
 right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -242,11 +242,8 @@ const ITEMS = [
 { id: 'sleep', tab: 'Morning', done: v => !!v.sleepQ },
 { id: 'weight', tab: 'Morning', done: v => !!v.weight },
 { id: 'ketones', tab: 'Morning', done: v => !!v.ketonesAM },
-{ id: 'amMood', tab: 'Morning', done: v => moodDone(v, 'am') },
 { id: 'supps', tab: 'Day', done: v => ['multivit', 'vitD', 'omega', 'electro', 'electroPill', 'creatine', 'lcarn', 'mag'].some(k => !!v[k]) },
 { id: 'exercise', tab: 'Day', done: v => !!v.exercise },
-{ id: 'aftMood', tab: 'Day', done: v => moodDone(v, 'aft') },
-{ id: 'eveMood', tab: 'Evening', done: v => moodDone(v, 'eve') },
 { id: 'dailyMood', tab: 'Evening', done: dailyDone }
 ];
 function defaultTab() { return 'Now'; }
@@ -554,9 +551,9 @@ return '<div class="big">' + (isMood ? signed(v) : v) + '</div>';
 function tabView(t) {
 const v = V();
 if (t === 'Now') return nowView(v);
-if (t === 'Morning') return tabCards(['sleep', 'weight', 'ketones', 'amMood'], v, t);
-if (t === 'Day') return tabCards(['supps', 'exercise', 'aftMood'], v, t);
-if (t === 'Evening') return tabCards(['eveMood', 'dailyMood'], v, t);
+if (t === 'Morning') return tabCards(['sleep', 'weight', 'ketones'], v, t);
+if (t === 'Day') return tabCards(['supps', 'exercise'], v, t);
+if (t === 'Evening') return tabCards(['dailyMood'], v, t);
 return moreCard('extraKet', 'Extra ketone readings', 'Time and reading', 'e.g. 17:15 - 1.5', 'append', v) +
 moreCard('glucose', 'Glucose', 'Reading and time (mmol/L)', 'e.g. 5.1 at 17:05', 'append', v) +
 ('illness' in v ? moreCard('illness', 'Illness / symptoms', 'Only if you’re unwell. Leave blank when well', 'e.g. sore throat, cold', 'append', v) : '') +
@@ -588,9 +585,9 @@ return '';
 // ----- when each item is normally logged, in hours (after midnight counts as 24+)
 // [from, by]: shows on Now from `from`; after `by` it moves to Catch up
 const DUE = {
-sleep: [3, 12], weight: [3, 12], ketones: [3, 12], amMood: [11.5, 14],
-supps: [12, 27], exercise: [9, 27], aftMood: [17.5, 21],
-eveMood: [21, 27], dailyMood: [21, 27]
+// one mood log a day from 23 Dec 2026: the AM, afternoon and evening blocks are gone, only the daily (overall) mood is left
+sleep: [3, 12], weight: [3, 12], ketones: [3, 12],
+supps: [12, 27], exercise: [9, 27], dailyMood: [21, 27]
 };
 const NAMES = { sleep: 'Sleep', weight: 'Weight', ketones: 'Ketones', amMood: 'AM mood', bowel: 'Bowel', supps: 'Supplements', exercise: 'Exercise', aftMood: 'Afternoon mood', lastBite: 'Last bite', eveMood: 'Evening mood', dailyMood: 'Overall mood' };
 const hourNow = () => { const d = new Date(); const h = d.getHours() + d.getMinutes() / 60; return h < 3 ? h + 24 : h; };
@@ -643,7 +640,7 @@ function sig() { if (!S.data || S.offset !== 0) return ''; const P = nowParts(V(
 function nowView(v) {
 const P = nowParts(v);
 const sec = s => '<div class="sec">' + s + '</div>';
-let h = timelineView(v, P);
+let h = '';
 if (P.due.length) h += sec('Due now') + cards(P.due.map(i => i.id), v);
 if (P.missed.length) h += sec(P.past ? 'Not logged' : 'Catch up') + cards(P.missed.map(i => i.id), v);
 if (!P.due.length && !P.missed.length) {
