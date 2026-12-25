@@ -199,7 +199,7 @@ button { transition: transform .08s, background-color .15s; }
 'use strict';
 // ---------------------------------------------------------------- setup
 const LS_CFG = 'tl_cfg', LS_CACHE = 'tl_cache', LS_Q = 'tl_queue', LS_SHAPE = 'tl_shape', LS_D = 'tl_draft';
-const APP_VERSION = '17';
+const APP_VERSION = '18';
 const ICON = {
 left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
 right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -223,7 +223,7 @@ cfg: null, offset: 0, data: null, loading: false, stale: false, seq: 0, err: nul
 tab: null, open: {}, busy: {}, d: {}  // d = drafts the user has typed but not saved
 };
 const TABS = ['Now', 'Morning', 'Day', 'Evening', 'More'];
-const SUPPS = [['multivit', 'Multivitamin'], ['vitD', 'Vitamin D3+K2'], ['electro', 'Electrolytes'], ['electroPill', 'Electrolytes pill'], ['omega', 'Omega-3']];
+const SUPPS = [['multivit', 'Multivitamin'], ['vitD', 'Vitamin D3+K2'], ['omega', 'Omega-3']];
 const LCARN = 2000; // acetyl L-carnitine, mg a day (from 17 Nov 2026; writes to the L-carnitine (mg) column)
 const SCORES = {
 am: [['amFog', 'Brain fog', '0 is none'], ['amIrr', 'Irritability / agitation', '0 is none'], ['amEnergy', 'Energy', '10 is best']],
